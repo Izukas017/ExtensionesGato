@@ -1,0 +1,73 @@
+.mxl-root, .mxl-root * { box-sizing: border-box; }
+.mxl-root { font-family: inherit; color: var(--dark-text, #ffffff); }
+.mxl-root[hidden], .mxl-root [hidden] { display: none !important; }
+
+.mxl-notice { margin: 8px 0; padding: 8px 12px; border-radius: 6px; font-size: 13px;
+  background: var(--dark-2, #1f2a33); border: 1px solid var(--dark-3, #2c3a45); }
+.mxl-muted { color: var(--light-text-2, #9aa5ad); font-size: 12px; }
+.mxl-error { color: var(--danger, #DB5355); }
+
+.mxl-libbar { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; padding: 8px 12px;
+  background: var(--dark-1, #16202a); border-radius: 8px; border: 1px solid var(--dark-3, #2c3a45); }
+.mxl-libbar-title { font-weight: 600; font-size: 14px; }
+.mxl-toggle { display: inline-flex; border-radius: 6px; overflow: hidden; border: 1px solid var(--dark-3, #2c3a45); }
+.mxl-toggle button { background: var(--dark-2, #1f2a33); color: inherit; border: 0; padding: 6px 14px; cursor: pointer; font-size: 13px; }
+.mxl-toggle button.mxl-active { background: var(--primary, #07C1D8); color: #04232a; font-weight: 600; }
+
+.mxl-btn { background: var(--dark-2, #1f2a33); color: var(--dark-text, #ffffff); border: 1px solid var(--dark-3, #2c3a45);
+  border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.mxl-btn:hover { border-color: var(--primary, #07C1D8); }
+.mxl-btn:disabled { opacity: .5; cursor: default; }
+.mxl-btn-primary { background: var(--primary, #07C1D8); color: #04232a; border-color: transparent; font-weight: 600; }
+.mxl-btn-danger { background: var(--danger, #DB5355); color: #fff; border-color: transparent; font-weight: 600; }
+.mxl-input { background: var(--dark, #0f171e); color: inherit; border: 1px solid var(--dark-3, #2c3a45); border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+
+.mxl-panel { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 80px; }
+.mxl-side { flex: 0 0 240px; display: flex; flex-direction: column; gap: 2px; max-height: 70vh; overflow: auto;
+  background: var(--dark-1, #16202a); border-radius: 8px; padding: 6px; }
+.mxl-game { display: flex; align-items: center; gap: 8px; width: 100%; background: transparent; color: inherit; border: 0;
+  padding: 6px 8px; border-radius: 6px; cursor: pointer; text-align: left; font-size: 13px; }
+.mxl-game:hover { background: var(--dark-2, #1f2a33); }
+.mxl-game.mxl-active { background: var(--dark-2, #1f2a33); box-shadow: inset 3px 0 0 var(--primary, #07C1D8); }
+.mxl-game img, .mxl-icon-ph { width: 24px; height: 24px; border-radius: 4px; flex: none; background: var(--dark-3, #2c3a45); }
+.mxl-game-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mxl-game-count { color: var(--light-text-2, #9aa5ad); font-size: 12px; }
+
+.mxl-main { flex: 1; min-width: 0; }
+.mxl-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.mxl-toolbar .mxl-input[type=search] { flex: 1; min-width: 160px; }
+.mxl-status { padding: 10px 0; font-size: 13px; }
+.mxl-empty { padding: 24px; text-align: center; color: var(--light-text-2, #9aa5ad); }
+.mxl-list { display: flex; flex-direction: column; gap: 2px; }
+.mxl-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 6px; cursor: pointer;
+  background: var(--dark-1, #16202a); user-select: none; }
+.mxl-row:hover { background: var(--dark-2, #1f2a33); }
+.mxl-row.mxl-selected { background: var(--dark-2, #1f2a33); box-shadow: inset 3px 0 0 var(--primary, #07C1D8); }
+.mxl-cb { width: 16px; height: 16px; flex: none; pointer-events: none; accent-color: var(--primary, #07C1D8); }
+.mxl-thumb { width: 64px; height: 36px; border-radius: 4px; object-fit: cover; flex: none; background: var(--dark-3, #2c3a45); display: block; }
+.mxl-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mxl-link { color: var(--primary, #07C1D8); text-decoration: none; font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mxl-link:hover { text-decoration: underline; }
+.mxl-cell { flex: none; width: 80px; text-align: right; font-size: 12px; color: var(--light-text-2, #9aa5ad); }
+
+.mxl-fab { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 100000; display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px; border-radius: 10px; background: var(--dark-1, #16202a); border: 1px solid var(--primary, #07C1D8); box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+.mxl-fab-count { font-size: 14px; font-weight: 600; }
+
+.mxl-overlay { position: fixed; inset: 0; z-index: 100001; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; }
+.mxl-modal { width: min(440px, 92vw); background: var(--dark-1, #16202a); border: 1px solid var(--dark-3, #2c3a45); border-radius: 10px; padding: 20px; }
+.mxl-modal h3 { margin: 0 0 10px; font-size: 18px; }
+.mxl-modal p { margin: 6px 0; font-size: 14px; }
+.mxl-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.mxl-progress { height: 8px; border-radius: 4px; background: var(--dark-3, #2c3a45); overflow: hidden; margin: 12px 0 6px; }
+.mxl-progress-fill { height: 100%; width: 0; background: var(--primary, #07C1D8); transition: width .2s; }
+.mxl-fail-list { max-height: 160px; overflow: auto; margin: 6px 0; padding-left: 18px; font-size: 12px; }
+
+.mxl-card { position: relative; }
+.mxl-cardcb { position: absolute !important; top: 6px; left: 6px; z-index: 5; width: 20px; height: 20px; margin: 0; cursor: pointer; accent-color: var(--primary, #07C1D8); }
+.mxl-badge { position: absolute; top: 6px; left: 32px; z-index: 5; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600;
+  background: var(--primary, #07C1D8); color: #04232a; pointer-events: none; }
+
+@media (max-width: 800px) { .mxl-panel { flex-direction: column; } .mxl-side { flex: none; width: 100%; max-height: 200px; } }
+.mxl-input::placeholder { color: #9aa5ad; opacity: 1; }
+.mxl-input option { background: #1D1D1F; color: #fff; }

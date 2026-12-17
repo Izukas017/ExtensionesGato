@@ -1,12 +1,27 @@
 {
   "manifest_version": 3,
   "name": "mod.io Biblioteca",
-  "version": "1.0.0",
-  "description": "Tus mods suscritos de mod.io agrupados por juego, con desuscripción en lote.",
+  "version": "2.0.0",
+  "description": "Mejora la web de mod.io: biblioteca de suscritos por juegos, insignias en las listas de mods y desuscripción en lote.",
   "permissions": ["storage"],
-  "host_permissions": ["https://api.mod.io/*", "https://*.modapi.io/*"],
+  "host_permissions": ["https://mod.io/*"],
   "action": { "default_title": "mod.io Biblioteca" },
-  "background": { "service_worker": "background.js", "type": "module", "scripts": ["background.js"] },
+  "content_scripts": [
+    {
+      "matches": ["https://mod.io/*"],
+      "js": ["page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://mod.io/*"],
+      "js": ["api.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
   "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
-  "browser_specific_settings": { "gecko": { "id": "modio-library@example.local" } }
+  "browser_specific_settings": {
+    "gecko": { "id": "modio-library@example.local", "strict_min_version": "128.0" }
+  }
 }
