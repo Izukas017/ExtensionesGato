@@ -244,7 +244,7 @@
     r.classList.toggle(P + 'hasbgc', !!cfg.bgColor);
     bg.style.backgroundImage = cfg.image ? `url("${cfg.image.replace(/"/g, '%22')}")` : 'none';
     st.setProperty('--gsx-blur', (cfg.blur || 0) + 'px');
-    st.setProperty('--gsx-dim', cfg.image ? (cfg.dim ?? 30) / 100 : 0);
+    st.setProperty('--gsx-dim', skin ? (cfg.dim ?? (cfg.image ? 30 : 0)) / 100 : 0); // oscurecimiento también sin imagen (solo color de fondo)
     st.setProperty('--gsx-dim-rgb', isDark() ? '0,0,0' : '255,255,255'); // velo claro en modo claro para mantener legibilidad
     st.setProperty('--gsx-line', (cfg.line ?? 16) / 100); // intensidad de las líneas/separadores
     st.setProperty('--gsx-active', isDark() ? .5 : .15);
