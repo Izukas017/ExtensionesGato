@@ -4,8 +4,10 @@ html.gsx-hasbgc { background-color: var(--gsx-bg) !important; }
 html.gsx-accent { caret-color: var(--gsx-accent); accent-color: var(--gsx-accent); }
 
 .gsx-bg, .gsx-dim { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-.gsx-bg { background-size: cover; background-position: center; filter: blur(var(--gsx-blur, 0px)); transform: scale(1.08); }
-.gsx-dim { background: rgba(0,0,0,var(--gsx-dim, 0)); } /* siempre negro: «oscurecer» debe oscurecer también en modo claro */
+.gsx-bg { background-color: var(--gsx-bg, transparent); background-size: cover; background-position: center; transform: scale(1.08);
+  /* el oscurecimiento va en la propia capa de fondo (brightness): no depende de una segunda capa que la web pueda tapar o borrar */
+  filter: blur(var(--gsx-blur, 0px)) brightness(var(--gsx-bright, 1)); }
+.gsx-dim { display: none; } /* sustituida por brightness en .gsx-bg */
 
 /* Paneles propios: claro por defecto, oscuro con html.gsx-dark */
 .gsx-dock, .gsx-panel, .gsx-modal {
