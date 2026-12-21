@@ -89,6 +89,7 @@
     // Siempre flotante: montarlo dentro de la barra lateral de Gemini descuadraba su layout.
     dock.classList.add(P + 'floating');
     if (dock.parentElement !== document.body) document.body.append(dock);
+    if (typeof bg !== 'undefined' && !bg.isConnected) document.body.prepend(bg, dim); // algunas SPA vacían el <body> al hidratar
   }
 
   function decorate() {
@@ -202,9 +203,13 @@
       (p && p.querySelectorAll(SOCIAL).length > 1 && noInput(p) ? p : a).classList.add(P + 'hide');
     }
   }
-  let lastScan = 0;
+  let lastScan = 0, scanTimer = 0;
   function autoClear() {
-    if (Date.now() - lastScan < 700) return;
+    const wait = 700 - (Date.now() - lastScan);
+    if (wait > 0) { // no descartar el aviso: reprogramar un último escaneo para que los cambios recientes no se pierdan
+      if (!scanTimer) scanTimer = setTimeout(() => { scanTimer = 0; autoClear(); }, wait + 20);
+      return;
+    }
     lastScan = Date.now();
     try { hideNoise(); } catch (err) { console.info('[IA Tools] hideNoise', err); } // que un fallo aquí no detenga la detección de fondos
     if (!S.autoClear || !document.documentElement.classList.contains(P + 'skin')) return;
@@ -246,6 +251,7 @@
     st.setProperty('--gsx-blur', (cfg.blur || 0) + 'px');
     st.setProperty('--gsx-dim', skin ? (cfg.dim ?? (cfg.image ? 30 : 0)) / 100 : 0); // oscurecimiento también sin imagen (solo color de fondo)
     st.setProperty('--gsx-dim-rgb', isDark() ? '0,0,0' : '255,255,255'); // velo claro en modo claro para mantener legibilidad
+    const dimIn = panel.querySelector('[data-k=dim]'); if (cfg.dim == null) dimIn.value = cfg.image ? 30 : 0;
     st.setProperty('--gsx-line', (cfg.line ?? 16) / 100); // intensidad de las líneas/separadores
     st.setProperty('--gsx-active', isDark() ? .5 : .15);
     st.setProperty('--gsx-dock-right', S.dockRight + 'px');
@@ -303,7 +309,7 @@
   panel.querySelector('[data-quitimg]').onclick = () => { delete cfg.image; apply(); save(); };
   panel.querySelector('[data-reset]').onclick = () => {
     cfg = {}; apply(); chrome.storage.local.remove(KEY);
-    panel.querySelectorAll('input').forEach(i => { if (i.type === 'range') i.value = { dim: 30, line: 16 }[i.dataset.k] ?? 0; else if (i.dataset.k) i.value = i.dataset.k === 'accent' ? '#8ab4f8' : '#202124'; else i.value = ''; });
+    panel.querySelectorAll('input').forEach(i => { if (i.type === 'range') i.value = { line: 16 }[i.dataset.k] ?? 0; else if (i.dataset.k) i.value = i.dataset.k === 'accent' ? '#8ab4f8' : '#202124'; else i.value = ''; });
   };
 
   // Diagnóstico oculto (Alt+Shift+D): lista los elementos pulsables grandes (tarjetas, filas) para localizar selectores.
