@@ -47,6 +47,8 @@
     activeChat: ['a[data-test-id="conversation"].selected', 'a[data-test-id="conversation"][aria-current="page"]', 'conversations-list a[aria-current="page"]', 'nav a[aria-current="page"]'],
     // Variables CSS de Gemini que se pisan con el color de acento.
     accentVars: ['--gem-sys-color--primary', '--gem-sys-color--primary-container', '--gem-sys-color--on-primary-container', '--mdc-theme-primary'],
+    // Variables de Gemini que se tiñen con el acento (translúcido): elemento seleccionado de la barra, selector de modelo, chips y menús.
+    accentTintVars: ['--gem-sys-color--secondary-container', '--gem-sys-color--tertiary-container', '--gem-sys-color--surface-container-highest', '--mat-sys-secondary-container'],
   };
 
   // Detección de tema (claro/oscuro) y si la página tiene lista de chats con borrado múltiple.
@@ -76,7 +78,7 @@
   };
   if (SITES[location.hostname]) Object.assign(S, {
     chats: false, cards: false, autoClear: true, isDark: darkAttr,
-    surfaces: ['body', '#root', '#__next', 'main'], panels: [], activeChat: [], accentVars: [],
+    surfaces: ['body', '#root', '#__next', 'main'], panels: [], activeChat: [], accentVars: [], accentTintVars: [],
   }, SITES[location.hostname]);
 
   // Atajo con aviso claro cuando un selector no encuentra nada.

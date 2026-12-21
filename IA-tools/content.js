@@ -279,6 +279,7 @@
     st.setProperty('--gsx-active-bg', cfg.accent ? `rgba(${hexToRgb(cfg.accent)},.28)` : `rgba(0,0,0,${isDark() ? .5 : .15})`); // chat abierto
     const acc = cfg.accent;
     for (const v of ['--gsx-accent', ...S.accentVars]) acc ? st.setProperty(v, S.accentHsl && v !== '--gsx-accent' ? hexToHsl(acc) : acc) : st.removeProperty(v);
+    for (const v of S.accentTintVars || []) acc ? st.setProperty(v, `color-mix(in srgb, ${acc} 32%, transparent)`) : st.removeProperty(v);
     r.classList.toggle(P + 'accent', !!acc);
   }
   const save = () => chrome.storage.local.set({ [KEY]: cfg });
