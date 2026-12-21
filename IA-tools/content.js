@@ -167,12 +167,12 @@
   document.body.prepend(bg, dim);
   const sheet = new CSSStyleSheet(); // adoptedStyleSheets: no depende de la CSP de la página
   sheet.replaceSync(S.surfaces.map(s => `html.gsx-skin ${s}`).join(',') + '{background:transparent!important}');
-  if (S.panels.length) sheet.insertRule(S.panels.map(p => `html.gsx-skin ${p}`).join(',') + '{background:rgba(var(--gsx-dim-rgb),.4)!important;backdrop-filter:blur(12px);border-right:1px solid rgba(var(--gsx-fg),var(--gsx-line,.16))!important;box-shadow:0 0 14px rgba(var(--gsx-fg),calc(var(--gsx-line,.16)*.5))}');
-  if (S.activeChat.length) sheet.insertRule(S.activeChat.map(a => `html.gsx-skin ${a}`).join(',') + '{background:rgba(0,0,0,var(--gsx-active,.35))!important;border-radius:20px}');
-  const veil = 'background:rgba(var(--gsx-dim-rgb),.4)!important;backdrop-filter:blur(12px);';
-  const ln = 'rgba(var(--gsx-fg),var(--gsx-line,.16))';
+  if (S.panels.length) sheet.insertRule(S.panels.map(p => `html.gsx-skin ${p}`).join(',') + '{background:rgba(var(--gsx-bar-rgb),var(--gsx-bar-a))!important;backdrop-filter:blur(12px);border-right:1px solid rgba(var(--gsx-line-rgb),var(--gsx-line,.16))!important;box-shadow:0 0 14px rgba(var(--gsx-line-rgb),calc(var(--gsx-line,.16)*.5))}');
+  if (S.activeChat.length) sheet.insertRule(S.activeChat.map(a => `html.gsx-skin ${a}`).join(',') + '{background:var(--gsx-active-bg)!important;border-radius:20px}');
+  const veil = 'background:rgba(var(--gsx-bar-rgb),var(--gsx-bar-a))!important;backdrop-filter:blur(12px);';
+  const ln = 'rgba(var(--gsx-line-rgb),var(--gsx-line,.16))';
   sheet.insertRule('html.gsx-skin .gsx-clear{background:transparent!important}');
-  sheet.insertRule(`html.gsx-skin .gsx-side{${veil}border-right:1px solid ${ln}!important;box-shadow:0 0 14px rgba(var(--gsx-fg),calc(var(--gsx-line,.16)*.5))}`);
+  sheet.insertRule(`html.gsx-skin .gsx-side{${veil}border-right:1px solid ${ln}!important;box-shadow:0 0 14px rgba(var(--gsx-line-rgb),calc(var(--gsx-line,.16)*.5))}`);
   sheet.insertRule(`html.gsx-skin .gsx-top{${veil}border-bottom:1px solid ${ln}!important}`);
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
 
@@ -255,6 +255,7 @@
     return `${Math.round(h * 60)} ${Math.round(sat * 100)}% ${Math.round(l * 100)}%`;
   };
 
+  const hexToRgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)).join(',');
   function apply() {
     const r = document.documentElement, st = r.style;
     const skin = !!(cfg.bgColor || cfg.image);
@@ -272,6 +273,10 @@
     st.setProperty('--gsx-active', isDark() ? .5 : .15);
     st.setProperty('--gsx-dock-right', S.dockRight + 'px');
     st.setProperty('--gsx-fg', isDark() ? '255,255,255' : '0,0,0');
+    st.setProperty('--gsx-bar-rgb', cfg.barColor ? hexToRgb(cfg.barColor) : isDark() ? '0,0,0' : '255,255,255'); // color de las barras (por defecto, velo negro/blanco)
+    st.setProperty('--gsx-bar-a', (cfg.barA ?? 40) / 100);
+    st.setProperty('--gsx-line-rgb', cfg.accent ? hexToRgb(cfg.accent) : isDark() ? '255,255,255' : '0,0,0'); // líneas de las barras con el color de acento
+    st.setProperty('--gsx-active-bg', cfg.accent ? `rgba(${hexToRgb(cfg.accent)},.28)` : `rgba(0,0,0,${isDark() ? .5 : .15})`); // chat abierto
     const acc = cfg.accent;
     for (const v of ['--gsx-accent', ...S.accentVars]) acc ? st.setProperty(v, S.accentHsl && v !== '--gsx-accent' ? hexToHsl(acc) : acc) : st.removeProperty(v);
     r.classList.toggle(P + 'accent', !!acc);
@@ -297,6 +302,8 @@
     <h3>Personalizar ${S.siteName}</h3>
     <label>Color de acento <input type="color" data-k="accent" value="#8ab4f8"></label>
     <label>Color de fondo <input type="color" data-k="bgColor" value="#202124"></label>
+    <label>Color de barras <input type="color" data-k="barColor" value="#000000"></label>
+    <label>Opacidad barras <input type="range" min="0" max="95" data-k="barA" value="40"></label>
     <label>Imagen de fondo <input type="file" accept="image/*" data-file></label>
     <label>…o URL <input type="url" placeholder="https://…" data-url></label>
     <label>Desenfoque <input type="range" min="0" max="30" data-k="blur" value="0"></label>
@@ -325,7 +332,7 @@
   panel.querySelector('[data-quitimg]').onclick = () => { delete cfg.image; apply(); save(); };
   panel.querySelector('[data-reset]').onclick = () => {
     cfg = {}; apply(); chrome.storage.local.remove(KEY);
-    panel.querySelectorAll('input').forEach(i => { if (i.type === 'range') i.value = { line: 16 }[i.dataset.k] ?? 0; else if (i.dataset.k) i.value = i.dataset.k === 'accent' ? '#8ab4f8' : '#202124'; else i.value = ''; });
+    panel.querySelectorAll('input').forEach(i => { if (i.type === 'range') i.value = { line: 16, barA: 40 }[i.dataset.k] ?? 0; else if (i.dataset.k) i.value = { accent: '#8ab4f8', barColor: '#000000' }[i.dataset.k] || '#202124'; else i.value = ''; });
   };
 
   // Diagnóstico oculto (Alt+Shift+D): lista los elementos pulsables grandes (tarjetas, filas) para localizar selectores.

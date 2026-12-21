@@ -1,7 +1,14 @@
 /* Todas las clases llevan prefijo gsx- para no chocar con Gemini */
 html { --gsx-accent: #8ab4f8; }
 html.gsx-hasbgc { background-color: var(--gsx-bg) !important; }
-html.gsx-accent { caret-color: var(--gsx-accent); accent-color: var(--gsx-accent); }
+html.gsx-accent { caret-color: var(--gsx-accent); accent-color: var(--gsx-accent); scrollbar-color: var(--gsx-accent) transparent; }
+/* Acento en más sitios: selección de texto, foco, enlaces, casillas, interruptores y barras de progreso */
+html.gsx-accent ::selection { background: color-mix(in srgb, var(--gsx-accent) 45%, transparent); }
+html.gsx-accent :focus-visible { outline-color: var(--gsx-accent) !important; }
+html.gsx-accent input:focus, html.gsx-accent textarea:focus, html.gsx-accent select:focus { border-color: var(--gsx-accent) !important; }
+html.gsx-accent a:not([class]):hover { color: var(--gsx-accent); }
+html.gsx-accent progress, html.gsx-accent meter { accent-color: var(--gsx-accent); }
+html.gsx-accent button[type=submit]:not(.gsx-btn):not([disabled]), html.gsx-accent [role=switch][aria-checked=true], html.gsx-accent [role=checkbox][aria-checked=true] { background-color: var(--gsx-accent) !important; }
 
 .gsx-bg, .gsx-dim { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .gsx-bg { background-color: var(--gsx-bg, transparent); background-size: cover; background-position: center; transform: scale(1.08);
