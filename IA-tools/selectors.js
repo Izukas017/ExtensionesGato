@@ -51,6 +51,7 @@
 
   // Detección de tema (claro/oscuro) y si la página tiene lista de chats con borrado múltiple.
   S.chats = true;
+  S.autoClear = true; // Gemini también: páginas como /usage tienen un contenedor opaco que tapaba el fondo (se detecta por tamaño)
   S.siteName = 'Gemini';
   S.dockRight = 18; // distancia (px) de los botones flotantes al borde derecho
   S.hideNoise = null; // {text: RegExp} -> oculta pie de página, cookies y redes sociales
