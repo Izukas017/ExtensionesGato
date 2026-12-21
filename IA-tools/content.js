@@ -210,8 +210,9 @@
     for (let n = e; n && n !== document.body; n = n.parentElement) {
       const cs = getComputedStyle(n);
       if ((cs.position === 'fixed' || cs.position === 'absolute') && cs.zIndex !== 'auto' && +cs.zIndex >= 10) {
-        const r = n.getBoundingClientRect(); // los paneles pegados al borde (barras laterales/superiores) no cuentan: esos sí se aclaran
-        if (r.left > 12 && r.top > 12 && r.width < innerWidth * .95) return true;
+        const r = n.getBoundingClientRect(); // barras laterales/superiores pegadas al borde no cuentan (esas sí se aclaran); capas a pantalla completa (fondo de un modal) sí
+        const side = r.left <= 12 && r.width < 450 && r.height > innerHeight * .5, top = r.top <= 12 && r.height < 90 && r.width > innerWidth * .5;
+        if (!side && !top) return true;
       }
     }
     return false;
