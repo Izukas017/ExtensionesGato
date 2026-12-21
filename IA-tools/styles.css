@@ -98,7 +98,7 @@ html.gsx-accent :is(.input-area-container, .text-input-field, input-container, .
   box-shadow: 0 0 16px color-mix(in srgb, var(--gsx-accent) 35%, transparent);
 }
 html.gsx-accent :is(button[data-test-id="bard-mode-menu-button"], bard-mode-switcher button, .input-area-switch, [data-test-id="bard-mode-menu-button"]) {
-  background: color-mix(in srgb, var(--gsx-accent) 28%, transparent) !important; border: 1px solid color-mix(in srgb, var(--gsx-accent) 60%, transparent) !important; color: inherit;
+  background: transparent !important; border: 0 !important; color: var(--gsx-accent) !important; /* como en Claude: texto simple, sin píldora */
 }
 html.gsx-accent :is(.send-button, button.send-button, button[aria-label*="Enviar" i], button[aria-label*="Send message" i]):not([disabled]):not([aria-disabled="true"]) {
   background: var(--gsx-accent) !important; color: #111 !important;
@@ -108,3 +108,12 @@ html.gsx-accent :is([role="menuitem"], [role="option"], .mat-mdc-menu-item, .mat
 }
 html.gsx-accent :is(.mdc-switch--selected .mdc-switch__track::after, .mdc-switch--selected .mdc-switch__handle::after) { background-color: var(--gsx-accent) !important; }
 html.gsx-accent :is(.mdc-tab-indicator__content--underline, .mdc-linear-progress__bar-inner) { border-color: var(--gsx-accent) !important; }
+
+/* Gemini con aspecto de Claude: cuadro de escritura translúcido con borde fino y esquinas redondas */
+html.gsx-skin .gsx-composer {
+  background: rgba(var(--gsx-bar-rgb), calc(var(--gsx-bar-a) + .15)) !important; backdrop-filter: blur(14px);
+  border: 1px solid rgba(var(--gsx-line-rgb), calc(var(--gsx-line, .16) + .08)) !important; border-radius: 22px !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,.25) !important;
+}
+html.gsx-skin .gsx-composer > *, html.gsx-skin .gsx-composer rich-textarea, html.gsx-skin .gsx-composer .ql-editor { background: transparent !important; }
+html.gsx-skin .gsx-composer .ql-editor.ql-blank::before { opacity: .6; font-style: normal; }

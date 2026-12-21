@@ -217,6 +217,23 @@
     }
     return false;
   }
+  // Gemini: busca el contenedor redondeado del campo de escritura y le pone el aspecto del cuadro de Claude (velo translúcido, borde fino, esquinas redondas).
+  function markComposer() {
+    if (!S.composer) return;
+    const skin = document.documentElement.classList.contains(P + 'skin');
+    const input = S.first(S.composer);
+    if (!input) return;
+    const marked = input.closest('.' + P + 'composer');
+    if (!skin) { marked?.classList.remove(P + 'composer'); return; }
+    if (marked) return;
+    let best = null, bestRad = 0;
+    for (let n = input.parentElement, i = 0; n && n !== document.body && i < 8; n = n.parentElement, i++) {
+      const rad = parseFloat(getComputedStyle(n).borderTopLeftRadius) || 0, w = n.getBoundingClientRect().width;
+      if (w > 300 && rad >= 14 && rad > bestRad && w < innerWidth) { best = n; bestRad = rad; }
+      if (best && rad < bestRad) break; // ya salimos del cuadro redondeado
+    }
+    if (best) best.classList.add(P + 'composer');
+  }
   let lastScan = 0, scanTimer = 0;
   function autoClear() {
     const wait = 700 - (Date.now() - lastScan);
@@ -226,6 +243,7 @@
     }
     lastScan = Date.now();
     try { hideNoise(); } catch (err) { console.info('[IA Tools] hideNoise', err); } // que un fallo aquí no detenga la detección de fondos
+    try { markComposer(); } catch (err) { console.info('[IA Tools] composer', err); }
     if (!S.autoClear || !document.documentElement.classList.contains(P + 'skin')) return;
     for (const e of document.body.querySelectorAll('*')) {
       if (seen.has(e) || /^(IMG|VIDEO|CANVAS|SVG|PATH|SCRIPT|STYLE)$/i.test(e.tagName) || e.closest('.' + P + 'dock,.' + P + 'overlay')) continue;
