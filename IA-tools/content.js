@@ -203,6 +203,19 @@
       (p && p.querySelectorAll(SOCIAL).length > 1 && noInput(p) ? p : a).classList.add(P + 'hide');
     }
   }
+  // Diálogos, ajustes y menús flotantes: deben conservar su fondo opaco; si se vuelven transparentes se mezclan con la página de detrás.
+  const MODAL = '[role="dialog"],[role="alertdialog"],[role="menu"],[role="listbox"],[aria-modal="true"],dialog,mat-dialog-container,.cdk-overlay-pane,[data-radix-popper-content-wrapper]';
+  function inOverlay(e) {
+    if (e.closest(MODAL)) return true;
+    for (let n = e; n && n !== document.body; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      if ((cs.position === 'fixed' || cs.position === 'absolute') && cs.zIndex !== 'auto' && +cs.zIndex >= 10) {
+        const r = n.getBoundingClientRect(); // los paneles pegados al borde (barras laterales/superiores) no cuentan: esos sí se aclaran
+        if (r.left > 12 && r.top > 12 && r.width < innerWidth * .95) return true;
+      }
+    }
+    return false;
+  }
   let lastScan = 0, scanTimer = 0;
   function autoClear() {
     const wait = 700 - (Date.now() - lastScan);
@@ -221,6 +234,7 @@
       const huge = r.width * r.height > 0.5 * innerWidth * innerHeight;
       if (huge && /gradient\(/.test(cs.backgroundImage)) { e.classList.add(P + 'clear'); seen.add(e); continue; } // degradados de fondo a pantalla casi completa
       const big = r.width * r.height > 0.2 * innerWidth * innerHeight; // paneles grandes con esquinas redondeadas también se aclaran
+      if (alphaOf(cs.backgroundColor) >= 0.5 && (big || (parseFloat(cs.borderTopLeftRadius) === 0 && parseFloat(cs.borderBottomRightRadius) === 0)) && inOverlay(e)) { seen.add(e); continue; }
       if (alphaOf(cs.backgroundColor) >= 0.5 && (big || (parseFloat(cs.borderTopLeftRadius) === 0 && parseFloat(cs.borderBottomRightRadius) === 0))) {
         e.classList.add(P + 'clear');
         const parentVeil = e.parentElement?.closest('.' + P + 'side,.' + P + 'top');
