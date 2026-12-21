@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "IA Tools",
+  "version": "1.0.0",
+  "description": "Selección múltiple y borrado rápido de chats en Gemini, y personalización visual de Gemini, Claude, Notebook, Antigravity, ChatGPT y Flow.",
+  "permissions": ["storage", "unlimitedStorage"],
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*", "https://claude.ai/*", "https://notebook.google.com/*", "https://antigravity.google.com/*", "https://chatgpt.com/*", "https://flow.google.com/*", "https://labs.google/fx/*"],
+      "js": ["selectors.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+/* Todas las clases llevan prefijo gsx- para no chocar con Gemini */
+html { --gsx-accent: #8ab4f8; }
+html.gsx-hasbgc { background-color: var(--gsx-bg) !important; }
+html.gsx-accent { caret-color: var(--gsx-accent); accent-color: var(--gsx-accent); }
+
+.gsx-bg, .gsx-dim { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.gsx-bg { background-size: cover; background-position: center; filter: blur(var(--gsx-blur, 0px)); transform: scale(1.08); }
+.gsx-dim { background: rgba(var(--gsx-dim-rgb, 0,0,0), var(--gsx-dim, 0)); }
+
+/* Paneles propios: claro por defecto, oscuro con html.gsx-dark */
+.gsx-dock, .gsx-panel, .gsx-modal {
+  --c-bg: rgba(255,255,255,.88); --c-fg: #1f1f1f; --c-bd: rgba(0,0,0,.12); --c-bt: rgba(0,0,0,.06);
+  font: 14px/1.4 "Google Sans", system-ui, sans-serif; color: var(--c-fg);
+}
+html.gsx-dark .gsx-dock, html.gsx-dark .gsx-panel, html.gsx-dark .gsx-modal {
+  --c-bg: rgba(40,42,46,.88); --c-fg: #e8eaed; --c-bd: rgba(255,255,255,.14); --c-bt: rgba(255,255,255,.09);
+}
+.gsx-dock { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.gsx-dock.gsx-floating { position: fixed; right: var(--gsx-dock-right, 18px); bottom: 18px; z-index: 2147483000; }
+.gsx-dock > .gsx-btn, .gsx-bar { box-shadow: 0 2px 10px rgba(0,0,0,.28); }
+.gsx-bar {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; padding: 6px 8px;
+  background: var(--c-bg); border: 1px solid var(--c-bd); border-radius: 24px; backdrop-filter: blur(12px);
+}
+.gsx-bar[hidden], .gsx-panel[hidden] { display: none; }
+/* Botones principales (Seleccionar / paleta) en una fila */
+.gsx-dock { flex-direction: row-reverse; flex-wrap: wrap-reverse; align-items: center; justify-content: flex-start; }
+.gsx-bar { flex-basis: 100%; }
+
+.gsx-btn {
+  background: var(--c-bg); color: var(--c-fg); border: 1px solid var(--c-bd); border-radius: 20px; padding: 6px 14px;
+  cursor: pointer; font: inherit; backdrop-filter: blur(12px); transition: background .15s, transform .1s;
+}
+.gsx-bar .gsx-btn { background: var(--c-bt); box-shadow: none; padding: 4px 12px; }
+.gsx-btn:hover { background: color-mix(in srgb, var(--gsx-accent) 25%, var(--c-bg)); }
+.gsx-btn:active { transform: scale(.96); }
+.gsx-btn.gsx-on { background: var(--gsx-accent); color: #111; border-color: transparent; font-weight: 600; }
+.gsx-btn.gsx-danger { background: #d93025; color: #fff; border-color: transparent; font-weight: 600; }
+.gsx-btn.gsx-danger:hover { background: #b3261e; }
+.gsx-btn:disabled { opacity: .5; cursor: default; }
+.gsx-count { font-weight: 700; min-width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 11px; background: var(--gsx-accent); color: #111; padding: 0 6px; }
+
+/* Casillas redondas con ✓ en la lista de chats */
+.gsx-cb { display: none; }
+html.gsx-selmode .gsx-cb { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 18px; height: 18px; margin-right: 10px; border: 2px solid color-mix(in srgb, currentColor 55%, transparent); border-radius: 50%; box-sizing: border-box; vertical-align: middle; transition: background .12s, border-color .12s; }
+html.gsx-selmode .gsx-cb.gsx-checked { background: var(--gsx-accent); border-color: var(--gsx-accent); }
+html.gsx-selmode .gsx-cb.gsx-checked::after { content: "✓"; color: #111; font-size: 12px; font-weight: 700; line-height: 1; }
+html.gsx-selmode a.gsx-sel { background: color-mix(in srgb, var(--gsx-accent) 22%, transparent) !important; border-radius: 20px; }
+
+.gsx-panel { position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 2147483000; width: 300px; padding: 14px 16px; background: var(--c-bg); border: 1px solid var(--c-bd); border-radius: 18px; box-shadow: 0 8px 28px rgba(0,0,0,.4); backdrop-filter: blur(14px); text-align: left; }
+.gsx-panel h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+.gsx-panel label { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 8px 0; font-size: 13px; }
+.gsx-panel input[type=color] { width: 44px; height: 26px; padding: 0; border: 1px solid var(--c-bd); border-radius: 8px; background: none; cursor: pointer; }
+.gsx-panel input[type=range] { width: 140px; accent-color: var(--gsx-accent); }
+.gsx-panel input[type=url] { width: 150px; padding: 4px 8px; border: 1px solid var(--c-bd); border-radius: 8px; background: var(--c-bt); color: var(--c-fg); }
+.gsx-panel input[type=file] { width: 150px; font-size: 11px; }
+.gsx-row { display: flex; gap: 8px; margin-top: 12px; }
+.gsx-row .gsx-btn { flex: 1; padding: 5px 8px; font-size: 13px; }
+
+.gsx-overlay { position: fixed; inset: 0; z-index: 2147483600; background: rgba(0,0,0,.55); display: grid; place-items: center; backdrop-filter: blur(3px); }
+.gsx-modal { width: min(420px, 90vw); padding: 22px; background: var(--c-bg); border: 1px solid var(--c-bd); border-radius: 22px; box-shadow: 0 12px 40px rgba(0,0,0,.5); display: flex; flex-direction: column; align-items: stretch; }
+.gsx-modal > .gsx-btn { align-self: flex-end; }
+.gsx-title { font-size: 17px; font-weight: 600; margin-bottom: 14px; }
+.gsx-prog { height: 8px; background: var(--c-bt); border-radius: 4px; overflow: hidden; }
+.gsx-prog i { display: block; height: 100%; width: 0; background: var(--gsx-accent); border-radius: 4px; transition: width .25s; }
+.gsx-msg { margin: 10px 0 14px; opacity: .85; }
+.gsx-fails { max-height: 140px; overflow: auto; margin: 0 0 14px; padding-left: 18px; font-size: 12px; opacity: .85; }
+
+.gsx-toasts { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 2147483700; display: flex; flex-direction: column; gap: 6px; }
+.gsx-toast { background: #b3261e; color: #fff; padding: 10px 16px; border-radius: 14px; font: 13px system-ui, sans-serif; max-width: 80vw; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+
+/* Tarjetas (Notebook, Flow): la casilla va en la esquina de la tarjeta */
+html.gsx-cards.gsx-selmode a:has(> .gsx-cb) { position: relative; }
+html.gsx-cards .gsx-cb { position: absolute; top: 10px; left: 10px; z-index: 5; margin: 0; background: var(--c-bg, #222); }
+.gsx-hide { display: none !important; }
+/* El propio <html> no debe tapar la foto de fondo */
+html.gsx-skin:not(.gsx-hasbgc) { background: transparent !important; }
