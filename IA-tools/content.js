@@ -226,6 +226,8 @@
     const marked = input.closest('.' + P + 'composer');
     if (!skin) { marked?.classList.remove(P + 'composer'); return; }
     if (marked) return;
+    const box = S.composerBox && input.closest(S.composerBox); // Gemini: el cuadro real es .text-input-field (comprobado en su HTML)
+    if (box) { box.classList.add(P + 'composer'); return; }
     let best = null, bestRad = 0;
     for (let n = input.parentElement, i = 0; n && n !== document.body && i < 8; n = n.parentElement, i++) {
       const rad = parseFloat(getComputedStyle(n).borderTopLeftRadius) || 0, w = n.getBoundingClientRect().width;
@@ -246,7 +248,7 @@
     try { markComposer(); } catch (err) { console.info('[IA Tools] composer', err); }
     if (!S.autoClear || !document.documentElement.classList.contains(P + 'skin')) return;
     for (const e of document.body.querySelectorAll('*')) {
-      if (seen.has(e) || /^(IMG|VIDEO|CANVAS|SVG|PATH|SCRIPT|STYLE)$/i.test(e.tagName) || e.closest('.' + P + 'dock,.' + P + 'overlay')) continue;
+      if (seen.has(e) || /^(IMG|VIDEO|CANVAS|SVG|PATH|SCRIPT|STYLE)$/i.test(e.tagName) || e.closest('.' + P + 'dock,.' + P + 'overlay,code-block,pre')) continue; // los bloques de código conservan su fondo
       const r = e.getBoundingClientRect();
       if (r.width < 100 || r.height < 24) continue; // sin marcar como visto: puede estar animándose o aún sin tamaño
       const cs = getComputedStyle(e);

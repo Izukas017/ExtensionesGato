@@ -53,6 +53,7 @@
 
   // Detección de tema (claro/oscuro) y si la página tiene lista de chats con borrado múltiple.
   S.chats = true;
+  S.composerBox = '.text-input-field';
   S.composer = ['rich-textarea', '.ql-editor[contenteditable="true"]']; // campo de escritura de Gemini: su contenedor redondeado se restilla como el de Claude (solo Gemini)
   S.autoClear = true; // Gemini también: páginas como /usage tienen un contenedor opaco que tapaba el fondo (se detecta por tamaño)
   S.siteName = 'Gemini';
@@ -79,7 +80,7 @@
   };
   if (SITES[location.hostname]) Object.assign(S, {
     chats: false, cards: false, autoClear: true, isDark: darkAttr,
-    composer: null, surfaces: ['body', '#root', '#__next', 'main'], panels: [], activeChat: [], accentVars: [], accentTintVars: [],
+    composer: null, composerBox: null, surfaces: ['body', '#root', '#__next', 'main'], panels: [], activeChat: [], accentVars: [], accentTintVars: [],
   }, SITES[location.hostname]);
 
   // Atajo con aviso claro cuando un selector no encuentra nada.

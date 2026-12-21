@@ -117,3 +117,4 @@ html.gsx-skin .gsx-composer {
 }
 html.gsx-skin .gsx-composer > *, html.gsx-skin .gsx-composer rich-textarea, html.gsx-skin .gsx-composer .ql-editor { background: transparent !important; }
 html.gsx-skin .gsx-composer .ql-editor.ql-blank::before { opacity: .6; font-style: normal; }
+html.gsx-skin :is(.hallucination-disclaimer, .capabilities-disclaimer) { opacity: .7; font-size: 12px; }
